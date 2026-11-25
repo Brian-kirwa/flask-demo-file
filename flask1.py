@@ -1,24 +1,21 @@
 
-from flask import Flask
+from flask import Flask,redirect,url_for,render_template
 
 
 app=Flask(__name__)
 
-@app.route("/")
+#@app.route('/')
+#def index():
+  #return "This is my first flask app"
+@app.route('/')
+def user():
+  return render_template('index.html',content="Testing")
 
-def home():
-    return "<h1>My first flask application in tutorials</h1>"
 
-@app.route("/about")
-
-def about():
-    return "<h2>About page</h2>"
-
-@app.route("/contact/<name>/<name1>")
-
-def contact(name,name1):
-    return f"Contact page of {name} and {name1}= {name+name1}"
+#@app.route('/admin')
+#def admin():
+    #return redirect(url_for('index'))
 
 if __name__=='__main__':
   
-  app.run(host='0.0.0.0',debug=False)
+  app.run(host='0.0.0.0',debug=True)
