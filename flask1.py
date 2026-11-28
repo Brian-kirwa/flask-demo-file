@@ -7,7 +7,7 @@ app=Flask(__name__)
 #@app.route('/')
 #def index():
   #return "This is my first flask app"
-@app.route('/')
+@app.route('/user')
 def user():
   return render_template('index.html',content="Testing")
 
