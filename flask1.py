@@ -1,4 +1,4 @@
-from flask import Flask,render_template,redirect,url_for,request,session,flash
+from flask2 import Flask,render_template,redirect,url_for,request,session,flash
 from datetime import timedelta
 from flask_sqlalchemy import SQLAlchemy
 
@@ -27,6 +27,10 @@ class users(db.Model):
 def home():
   return render_template('index.html')
 
+@app.route('/view')
+def view():
+    return render_template('view.html',values=users.query.all())
+
 
 @app.route('/login',methods=["POST","GET"])
 def login():
@@ -34,6 +38,15 @@ def login():
         session.permanent=True
         user=request.form['username']
         session['user']=user
+        found_user=users.query.filter_by(name=user).delete()
+        for user in found_user:
+            user.delete()
+        if found_user:
+            session["email"]=found_user.email
+        else:
+            usr=users(user, "")
+            db.session.add(usr)
+            db.session.commit()
         flash("Login Succesfull")
         return redirect(url_for('user'))
     else:
@@ -50,6 +63,9 @@ def user():
       if request.method=="POST":
           email=request.form["email"]
           session["email"]=email
+          found_user=users.query.filter_by(name=user).first()
+          found_user.email=email
+          db.session.commit()
           flash("email was saved")
       else:
          if "email" in session:
