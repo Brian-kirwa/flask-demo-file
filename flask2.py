@@ -1,12 +1,13 @@
 from flask import Flask,render_template
+from flask3 import second
+
+app = Flask(__name__)
+app.register_blueprint(second,url_prefix="/admin")
 
 
-app = Flask(__name__, template_folder='Templates')
-
-@app.route('/home')
 @app.route('/')
-def home():
-    return render_template('home.html')
+def test():
+    return "<h1>Test</h1>"
 
 
 
