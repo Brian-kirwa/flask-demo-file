@@ -11,7 +11,7 @@ app.permanent_session_lifetime=timedelta(minutes=5)
 
 #@app.route('/')
 #def index():
-  #return "This is my first flask app"
+#return "This is my first flask app"
 
 db=SQLAlchemy(app)
 class users(db.Model):
